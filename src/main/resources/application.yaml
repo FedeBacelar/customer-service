@@ -3,22 +3,4 @@ spring:
     name: customer-service
 
   config:
-    import: "optional:configserver:http://localhost:8888"
-
-  datasource:
-    url: "${CUSTOMER_DB_URL:jdbc:mysql://localhost:3307/customer_db?useSSL=false&allowPublicKeyRetrieval=true}"
-    username: "${CUSTOMER_DB_USERNAME:customer_user}"
-    password: "${CUSTOMER_DB_PASSWORD:customer_local_password}"
-
-  jpa:
-    hibernate:
-      ddl-auto: validate
-    open-in-view: false
-
-  flyway:
-    enabled: true
-    locations: classpath:db/migration
-
-eureka:
-  client:
-    enabled: "${EUREKA_ENABLED:false}"
+    import: "configserver:http://localhost:8888"
