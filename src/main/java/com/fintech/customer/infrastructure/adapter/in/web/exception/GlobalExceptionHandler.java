@@ -1,5 +1,6 @@
 package com.fintech.customer.infrastructure.adapter.in.web.exception;
 
+import com.fintech.customer.application.exception.ProductServiceUnavailableException;
 import com.fintech.customer.domain.exception.CustomerDocumentAlreadyExistsException;
 import com.fintech.customer.domain.exception.CustomerEmailAlreadyExistsException;
 import com.fintech.customer.domain.exception.CustomerNotFoundException;
@@ -91,6 +92,19 @@ public class GlobalExceptionHandler {
         return buildError(
                 HttpStatus.CONFLICT,
                 "Customer document or email already exists",
+                request.getRequestURI(),
+                Map.of()
+        );
+    }
+
+    @ExceptionHandler(ProductServiceUnavailableException.class)
+    public ResponseEntity<ApiError> handleProductServiceUnavailable(
+            ProductServiceUnavailableException exception,
+            HttpServletRequest request
+    ) {
+        return buildError(
+                HttpStatus.SERVICE_UNAVAILABLE,
+                exception.getMessage(),
                 request.getRequestURI(),
                 Map.of()
         );
